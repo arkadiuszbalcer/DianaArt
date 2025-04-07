@@ -1,23 +1,17 @@
 package pl.javastart.dianaart;
-
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.ConfigurableApplicationContext;
-import pl.javastart.dianaart.client.ClientOrder;
-import pl.javastart.dianaart.client.ClientOrderRepository;
-import pl.javastart.dianaart.product.Product;
-import pl.javastart.dianaart.product.ProductRepository;
-import pl.javastart.dianaart.user.User;
-import pl.javastart.dianaart.user.UserRepository;
-import pl.javastart.dianaart.user.UserRoleRepository;
-
-import static pl.javastart.dianaart.client.ClientOrderRepository.*;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
 @SpringBootApplication
-public class DianaArtApplication {
+public class DianaArtApplication extends SpringBootServletInitializer {
 
  public static void main(String[] args) {
-  ConfigurableApplicationContext context = SpringApplication.run(DianaArtApplication.class, args);
-
+  SpringApplication.run(DianaArtApplication.class, args);
+ }
+  @Override
+  protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+   return application.sources(DianaArtApplication.class);
  }
 }

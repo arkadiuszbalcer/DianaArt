@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Szczegóły zamówienia - DianaArt</title>
+  <link rel="stylesheet" href="../static/styles/shoppingCart.css" th:href="@{/styles/shoppingCart.css}">
+  <script defer src="/scripts/product.js" th:src="@{/scripts/product.js}"></script>
+  <script defer src="/scripts/main.js" th:src="@{/scripts/main.js}"></script>
+  <meta name="csrf-token" th:content="${_csrf.token}">
+</head>
+<body>
+<header>
+  <div class="logo">
+    <a href="#" th:href="@{/}">DianaArt</a>
+  </div>
+  <button class="burger-menu" aria-label="Otwórz menu">&#9776;</button>
+  <div class="user-actions">
+    <a href="#" th:href="@{/login}" sec:authorize="isAnonymous()">Zaloguj się</a>
+    <a href="#" th:href="@{/registration}" sec:authorize="isAnonymous()">Rejestracja</a>
+    <a href="#" th:href="@{/shoppingCart}" sec:authorize="isAuthenticated()"><img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/shopping_cart.png}" class="shopping-cart-icon"><span id="cart-count" th:if="${cartCount>0}" th:text="${cartCount}"></span></a>
+    <a href="#" th:href="@{/logout}" sec:authorize="isAuthenticated()"><img src="/img/logout.png" alt="wyloguj się" th:src="@{/img/logout.png}" class="logout-icon"></a>
+  </div>
+</header>
+
+<div class="nav-container">
+  <nav class="nav-menu">
+    <button class="menu-toggle" aria-label="Otwórz menu">&#9776;</button>
+    <div class="nav-menu-content">
+      <a href="#" th:href="@{/category?category=Nowoczesne}">Nowoczesne</a>
+      <a href="#" th:href="@{/category?category=Relaks}">Relaks</a>
+      <a href="#" th:href="@{/category?category=natura}">Przyroda</a>
+      <a href="#" th:href="@{/category?category=nauka}">Nauka</a>
+      <a href="#" th:href="@{/category?category=życie}">Życie</a>
+
+    </div>
+  </nav>
+</div>
+
+<div class="page-wrapper">
+  <main class="content">
+    <div class="order-details">
+      <h1>Szczegóły zamówienia</h1>
+      <div th:if="${emptyCartMessage}">
+        <p th:text="${emptyCartMessage}">Koszyk jest pusty, dodaj produkty do koszyka.</p>
+      </div>
+      <div class="contener-info" th:if="${productQuantities}">
+
+        <div class="product-list">
+          <div class="product-item" th:each="entry : ${productQuantities}">
+            <div class="product-image">
+              <img src="https://via.placeholder.com/150" alt="Produkt" th:src="@{/img/{id}.jpeg(id=${entry.key.id})}" onclick="openModal(this)">
+            </div>
+            <div class="product-info">
+              <p th:text="${entry.key.name}">Nazwa produktu</p>
+              <p class="product-price">Cena: <span th:text="${entry.key.price}">0.00</span> zł</p>
+              <p class="product-quantity">Ilość: <span th:text="${entry.value}" class="quantity-value">1</span></p>
+              <p class="product-details" th:text="${entry.key.details}">Szczegóły produktu</p>
+              <div class="quantity-buttons">
+                <button class="update-quantity" data-action="increase" th:data-product-id="${entry.key.id}">+</button>
+                <button class="update-quantity" data-action="decrease" th:data-product-id="${entry.key.id}" th:disabled="${entry.value == 1}">-</button>
+              </div>
+              <form class="remove-product-form" action="#" method="post" th:action="@{/shoppingCart/Product}">
+                <input type="hidden" name="productId" th:value="${entry.key.id}"/>
+                <button type="submit" class="delete">Usuń</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-summary">
+        <p><strong>Łączna suma:</strong> <span th:text="${totalOrderSum}" class="total-order-sum">0.00</span> zł</p>
+        <button class="payment-button">Przejdź do płatności</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 DianaArt. Wszelkie prawa zastrzeżone.</p>
+  </footer>
+</div>
+
+</body>
+</html>

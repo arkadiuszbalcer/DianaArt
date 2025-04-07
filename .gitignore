@@ -1,5 +1,8 @@
 HELP.md
 
+application.yml
+application-dev.yml
+application-prod.yml
 
 ### STS ###
 .apt_generated

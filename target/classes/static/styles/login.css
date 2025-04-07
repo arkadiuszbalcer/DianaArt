@@ -1,5 +1,4 @@
 /* styles/login.css */
-
 body {
     font-family: Arial, sans-serif;
     display: flex;
@@ -8,7 +7,6 @@ body {
     height: 100vh;
     margin: 0;
     background-color: #f0f0f0;
-
 }
 
 #openLoginBtn {
@@ -19,7 +17,6 @@ body {
     color: white;
     border: none;
     border-radius: 5px;
-
 }
 
 .popup {
@@ -100,7 +97,6 @@ input {
     border: 1px solid #ccc;
     border-radius: 5px;
     width: calc(100% - 12px); /* Adjust width to account for reduced padding */
-
 }
 
 button[type="submit"],
@@ -117,11 +113,9 @@ button[type="button"] {
     margin-left: 55px;
     text-decoration: none;
     text-underline: none;
-
 }
 
 button[type="submit"]:hover,
 button[type="button"]:hover {
     background-color: #007bff;
 }
-#203d5e
