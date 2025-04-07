@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" th:content="${_csrf.token}">
+  <title>Startowa Strona DianaArt</title>
+  <script defer src="/scripts/login.js" th:src="@{/scripts/login.js}"></script>
+  <script defer src="/scripts/product.js" th:src="@{/scripts/product.js}"></script>
+  <script defer src="/scripts/main.js" th:src="@{/scripts/main.js}"></script>
+  <link rel="stylesheet" href="../static/styles/main.css" th:href="@{/styles/main.css}">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="#" th:href="@{/}">DianaArt</a>
+  </div>
+  <div class="search-bar">
+    <form action="#" method="get" id="searchForm">
+      <input type="text" placeholder="Kawał dobrej sztuki" name="search" id="searchInput">
+    </form>
+  </div>
+  <button class="burger-menu" aria-label="Otwórz menu">&#9776;</button>
+  <div class="user-actions">
+    <a href="#" th:href="@{/login}" sec:authorize="isAnonymous()">Zaloguj się</a>
+    <a href="#" th:href="@{/registration}" sec:authorize="isAnonymous()">Rejestracja</a>
+    <a href="#" th:href="@{/shoppingCart}" sec:authorize="isAuthenticated()"><img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/shopping_cart.png}" class="shopping-cart-icon"><span id="cart-count" th:if="${cartCount>0}" th:text="${cartCount}"></span></a>
+    <a href="#" th:href="@{/logout}" sec:authorize="isAuthenticated()"><img src="/img/logout.png" alt="wyloguj się" th:src="@{/img/logout.png}" class="logout-icon"></a>
+  </div>
+</header>
+<div class="nav-container">
+  <nav class="nav-menu">
+    <button class="menu-toggle" aria-label="Otwórz menu">&#9776;</button>
+    <div class="nav-menu-content">
+      <a href="#" th:href="@{/category?category=Nowoczesne}">Nowoczesne</a>
+      <a href="#" th:href="@{/category?category=Relaks}">Relaks</a>
+      <a href="#" th:href="@{/category?category=natura}">Przyroda</a>
+      <a href="#" th:href="@{/category?category=nauka}">Nauka</a>
+      <a href="#" th:href="@{/category?category=życie}">Życie</a>
+
+      <div class="filter-toggle">
+        <button id="filterButton">Filtruj</button>
+        <div class="filter-content">
+          <form id="filterForm">
+            <div class="filter-group">
+              <!-- Sortowanie -->
+              <div class="dropdown">
+                <div class="dropdown-content">
+                  <button type="button" id="sortAsc">Sortuj rosnąco</button>
+                  <button type="button" id="sortDesc">Sortuj malejąco</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main class="main-content">
+  <div class="content">
+    <div class="banner">
+      <a href="#" th:href="@{/}">
+        <img src="../../../../../../Desktop/dianaart-1.0/WEB-INF/classes/static/img/4.png" alt="Banner DianaArt" th:src="@{/img/4.png}">
+      </a>
+    </div>
+    <div id="message-container" class="message-container" style="display:none;"></div>
+    <section class="featured-products" id="productList">
+      <div id="noResultsMessage" style="display: none;">Nie znaleziono produktów</div>
+      <div class="product" th:each="product : ${products}">
+        <a th:href="@{/product/{id}(id=${product.id})}">
+          <img src="https://via.placeholder.com/150" alt="Produkt" th:src="@{/img/{id}.jpeg(id=${product.id})}">
+          <h3 th:text="${product.name}">Produkt</h3>
+          <p class="product-price">
+            <span th:text="${product.price}">0.00</span> <span class="currency">zł</span>
+          </p>
+        </a>
+        <div class="add-to-shopping-cart-icon">
+          <form action="#" th:action="@{/shoppingCart/Product}" method="post" class="add-to-cart-form">
+            <input type="hidden" name="productId" th:value="${product.id}">
+            <input type="hidden" id="quantity" name="quantity" value="1" min="1">
+            <input type="hidden" name="orderDate" th:value="${T(java.time.LocalDateTime)}"/>
+
+            <button type="submit">
+              <div class="cart-icon-wrapper">
+                <img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/add_to_shopping_cart_icon.png}" class="add-to-shopping-cart-icon">
+                <span class="cart-hover-text">Dodaj do koszyka</span>
+              </div>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2024 DianaArt. Wszelkie prawa zastrzeżone.</p>
+</footer>
+
+</body>
+</html>
