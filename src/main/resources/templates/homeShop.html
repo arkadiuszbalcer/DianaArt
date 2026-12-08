@@ -1,107 +1,161 @@
 <!DOCTYPE html>
-<html lang="pl" xmlns:th="https://www.thymeleaf.org">
+<html lang="pl" xmlns:th="https://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Startowa Strona DianaArt</title>
-  <link rel="stylesheet" href="../static/styles/main.css" th:href="@{/styles/main.css}">
-  <meta name="csrf-token" th:content="${_csrf.token}">
-  <script defer src="/scripts/login.js" th:src="@{/scripts/login.js}"></script>
-  <script defer src="/scripts/product.js" th:src="@{/scripts/product.js}"></script>
-  <script defer src="/scripts/main.js" th:src="@{/scripts/main.js}"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DianaArt</title>
+    <link rel="stylesheet" href="../static/styles/main.css" th:href="@{/styles/main.css}">
+    <link rel="stylesheet" href="../static/styles/quickInfo.css" th:href="@{/styles/quickInfo.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+
+    <meta name="csrf-token" th:content="${_csrf.token}">
+    <script defer src="/scripts/login.js" th:src="@{/scripts/login.js}"></script>
+    <script defer src="/scripts/product.js" th:src="@{/scripts/product.js}"></script>
+    <script defer src="/scripts/main.js" th:src="@{/scripts/main.js}"></script>
+    <script defer src="/scripts/gallery.js" th:src="@{/scripts/gallery.js}"></script>
 </head>
 <body>
 
 <header>
-  <div class="logo">
-    <a href="#" th:href="@{/}">DianaArt</a>
-  </div>
-  <div class="search-bar">
-    <form action="#" method="get" id="searchForm">
-      <input type="text" placeholder="wyszukaj" name="search" id="searchInput">
-    </form>
-  </div>
-  <button class="burger-menu" aria-label="Otwórz menu">&#9776;</button>
-  <div class="user-actions">
-    <a href="#" th:href="@{/login}" sec:authorize="isAnonymous()" class="log-in">Zaloguj się</a>
-    <a href="#" th:href="@{/registration}" sec:authorize="isAnonymous()" class="register">Rejestracja</a>
-    <a href="#" th:href="@{/shoppingCart}" sec:authorize="isAuthenticated()"><img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/shopping_cart.png}" class="shopping-cart-icon"><span id="cart-count" th:if="${cartCount>0}" th:text="${cartCount}"></span></a>
-    <a href="#" th:href="@{/logout}" sec:authorize="isAuthenticated()"><img src="/img/logout.png" alt="wyloguj się" th:src="@{/img/logout.png}" class="logout-icon"></a>
-  </div>
+    <div class="logo">
+        <a href="#" th:href="@{/}">DianaArt</a>
+    </div>
+    <div class="search-bar">
+        <form action="#" method="get" id="searchForm">
+            <label for="searchInput"></label>
+            <input type="text" placeholder="wyszukaj" name="search" id="searchInput">
+        </form>
+    </div>
+    <button class="burger-menu" aria-label="Otwórz menu">&#9776;</button>
+    <div class="user-actions">
+        <a href="#" th:href="@{/login}" sec:authorize="isAnonymous()" class="log-in">Zaloguj się</a>
+        <a href="#" th:href="@{/registration}" sec:authorize="isAnonymous()" class="register">Rejestracja</a>
+        <a href="#" th:href="@{/shoppingCart}" sec:authorize="isAuthenticated()">
+            <img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/shopping_cart.png}" class="shopping-cart-icon">
+            <span id="cart-count" th:text="${cartCount}" th:classappend="${cartCount == 0} ? 'hidden' : ''"></span>
+        </a>
+        <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()" style="display:inline;">
+            <button type="submit" class="logout-button" style="background: none; border: none; padding: 0;">
+                <img src="/img/logout.png" alt="Wyloguj się" th:src="@{/img/logout.png}" class="logout-icon"/>
+            </button>
+        </form>
+    </div>
 </header>
 
 <div class="nav-container">
-  <nav class="nav-menu">
-    <button class="menu-toggle" aria-label="Otwórz menu">&#9776;</button>
-    <div class="nav-menu-content">
-      <a href="#" th:href="@{/category?category=Nowoczesne}">Nowoczesne</a>
-      <a href="#" th:href="@{/category?category=Relaks}">Relaks</a>
-      <a href="#" th:href="@{/category?category=natura}">Przyroda</a>
-      <a href="#" th:href="@{/category?category=nauka}">Nauka</a>
-      <a href="#" th:href="@{/category?category=życie}">Życie</a>
-    </div>
-  </nav>
+    <nav class="nav-menu">
+        <button class="menu-toggle" aria-label="Otwórz menu">&#9776;</button>
+        <div class="nav-menu-content">
+            <a href="#" th:href="@{/category?category=Nowoczesne}">Nowoczesne</a>
+            <a href="#" th:href="@{/category?category=Relaks}">Relaks</a>
+            <a href="#" th:href="@{/category?category=natura}">Przyroda</a>
+            <a href="#" th:href="@{/category?category=nauka}">Nauka</a>
+            <a href="#" th:href="@{/category?category=życie}">Życie</a>
+            <a href="#" th:href="@{/attractions}">Atrakcje Warszawy</a>
+        </div>
+    </nav>
 </div>
 
 <main class="main-content">
-  <div class="content">
-    <div class="banner">
-      <a href="#" th:href="@{/}">
-        <img src="../static/png/4.jpeg" alt="Banner DianaArt" th:src="@{/img/4.png}">
-      </a>
-    </div>
-    <div id="message-container" class="message-container" style="display:none;"></div>
-    <section class="featured-products" id="productList">
-      <div id="noResultsMessage" style="display: none;">Nie znaleziono produktów</div>
-      <div class="product" th:each="product : ${products}">
-        <a th:href="@{/product/{id}(id=${product.id})}">
-          <img src="https://via.placeholder.com/150" alt="Produkt" th:src="@{/img/{id}.jpeg(id=${product.id})}">
-          <h3 th:text="${product.name}">Produkt</h3>
-          <p th:text="${product.price} + ' zł'">Cena</p>
-        </a>
-        <div class="add-to-shopping-cart-icon">
-          <form action="#" th:action="@{/shoppingCart/Product}" method="post" class="add-to-cart-form">
-            <input type="hidden" name="productId" th:value="${product.id}">
-            <input type="hidden" id="quantity" name="quantity" value="1" min="1">
-            <input type="hidden" name="orderDate" th:value="${T(java.time.LocalDateTime)}"/>
+    <div class="content">
+        <div th:fragment="banner-content" class="banner-content" th:if="${#authorization.expression('isAuthenticated()')}">
+            <div class="banner-category">
+                <img alt="Banner DianaArt" th:src="@{/img/1.png}">
+            </div>
+        </div>
+        <div class="banner" th:insert="~{hello :: banner-content}"></div>
+        <div id="message-container" class="message-container" style="display:none;"></div>
 
-            <button type="submit">
-              <div class="cart-icon-wrapper">
-                <img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/add_to_shopping_cart_icon.png}" class="add-to-shopping-cart-icon">
-                <span class="cart-hover-text">Dodaj do koszyka</span>
-              </div>
-            </button>
-          </form>
+        <div id="powieksz-obraz" class="okno-powiekszenia">
+            <button id="prev-image" class="nav-button">&lt;</button>
+            <img id="duze-zdjecie" src="" alt="Powiększone zdjęcie" data-id="">
+            <span class="zamknij-obraz">&times;</span>
+            <button id="next-image" class="nav-button">&gt;</button>
+            <button id="rotate-button" class="rotate-button" title="Obróć zdjęcie">⟳</button>
+            <div class="modal-footer">
+                <div class="rating-modal" data-product-id="">
+                    <span class="heart empty" data-rating="1">&#10084;</span>
+                    <span class="heart empty" data-rating="2">&#10084;</span>
+                    <span class="heart empty" data-rating="3">&#10084;</span>
+                    <span class="heart empty" data-rating="4">&#10084;</span>
+                    <span class="heart empty" data-rating="5">&#10084;</span>
+                </div>
+            </div>
         </div>
 
+        <section class="featured-products" id="productList">
+            <div id="noResultsMessage" style="display: none;">Nie znaleziono produktów</div>
+            <div class="product" th:each="product : ${products}">
+                <a th:href="@{/product/{id}(id=${product.productDto.id})}">
+                    <div class="image-wrapper">
+                        <img src="https://via.placeholder.com/150"
+                             alt="Produkt"
+                             th:src="@{/img/{id}.jpeg(id=${product.productDto.id})}">
+                        <div class="show-big-image">
+                            <button class="show-big-image-button"
+                                    th:attr="data-image=@{/img/{id}.jpeg(id=${product.productDto.id})}, data-product-id=${product.productDto.id}">
+                                Powiększ zdjęcie
+                            </button>
+                        </div>
+                    </div>
+                </a>
 
-      </div>
-    </section>
+                <div class="rating" th:data-product-id="${product.productDto.id}">
+                    <span th:each="i : ${#numbers.sequence(1, 5)}"
+                          th:attr="data-rating=${i}"
+                          th:class="${i <= product.averageRating} ? 'heart filled' : 'heart empty'">
+                        &#10084;
+                    </span>
+                    <p>
+                        <span th:if="${product.averageRating > 0}">Średnia ocena: </span>
+                        <span class="average-rating-text" th:text="${product.averageRating > 0 ? product.averageRating : 'Brak ocen'}">Brak ocen</span>
+                        <span th:if="${product.averageRating > 0}">/ 5</span>
+                    </p>
 
-    <section class="pagination">
-      <ul>
-<!-- Previous Page Link -->
-<li th:if="${currentPage > 0}">
-  <a th:href="@{'/?page=' + ${currentPage - 1}}" aria-label="Previous Page">Poprzednia</a>
-</li>
+                </div>
 
-<!-- Page Number Links -->
-<li th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${i == currentPage} ? ' active' : ''">
-  <a th:href="@{'/?page=' + ${i}}" th:text="${i + 1}">1</a>
-</li>
+                <a>
+                    <h3 th:text="${product.productDto.name}">Produkt</h3>
+                    <p th:text="${product.productDto.price} + ' zł'">Cena</p>
+                </a>
 
-<!-- Next Page Link -->
-<li th:if="${currentPage < totalPages - 1}">
-  <a th:href="@{'/?page=' + ${currentPage + 1}}" aria-label="Next Page">Następna</a>
-</li>
+                <div class="add-to-shopping-cart-icon">
+                    <form action="#" th:action="@{/shoppingCart/Product}" method="post" class="add-to-cart-form">
+                        <input type="hidden" name="productId" th:value="${product.productDto.id}">
+                        <input type="hidden" id="quantity" name="quantity" value="1" min="1">
+                        <input type="hidden" name="orderDate" th:value="${T(java.time.LocalDateTime).now()}"/>
+                        <button type="submit">
+                            <div class="cart-icon-wrapper">
+                                <img alt="Koszyk" th:src="@{/img/add_to_shopping_cart_icon.png}" class="add-to-shopping-cart-icon">
+                                <span class="cart-hover-text">Dodaj do koszyka</span>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
 
-      </ul>
-    </section>
-  </div>
+        <section class="pagination">
+            <ul>
+                <li th:if="${currentPage > 0}">
+                    <a th:href="@{'/?page=' + ${currentPage - 1}}" aria-label="Previous Page">Poprzednia</a>
+                </li>
+
+                <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                    th:classappend="${i == currentPage} ? ' active' : ''">
+                    <a th:href="@{'/?page=' + ${i}}" th:text="${i + 1}">1</a>
+                </li>
+
+                <li th:if="${currentPage < totalPages - 1}">
+                    <a th:href="@{'/?page=' + ${currentPage + 1}}" aria-label="Next Page">Następna</a>
+                </li>
+            </ul>
+        </section>
+    </div>
 </main>
 
 <footer>
-  <p>&copy; 2024 DianaArt. Wszelkie prawa zastrzeżone.</p>
+    <p>&copy; 2025 DianaArt. Wszelkie prawa zastrzeżone.</p>
 </footer>
 
 </body>

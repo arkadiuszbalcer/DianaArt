@@ -6,8 +6,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import pl.javastart.dianaart.user.UserService;
 import pl.javastart.dianaart.user.dto.UserCredentialsDto;
+import pl.javastart.dianaart.user.services.UserService;
+import pl.javastart.dianaart.user.dto.UserDto;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -20,12 +21,12 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return userService.findCredentialsByEmail(username)
-                .map(this::createUserDetails)
+        return userService.findUserByEmail(username)
+                .map(this::mapToUserDetails)
                 .orElseThrow(() -> new UsernameNotFoundException(String.format("User with email %s not found", username)));
     }
 
-    private UserDetails createUserDetails(UserCredentialsDto credentials) {
+    private UserDetails mapToUserDetails(UserCredentialsDto credentials) {
         return User.builder()
                 .username(credentials.getEmail())
                 .password(credentials.getPassword())

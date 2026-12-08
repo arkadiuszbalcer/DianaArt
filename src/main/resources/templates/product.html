@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DianaArt</title>
+  <title>DianaArt - Produkt</title>
   <script defer src="/scripts/product.js" th:src="@{/scripts/product.js}"></script>
   <script defer src="/scripts/main.js" th:src="@{/scripts/main.js}"></script>
   <link rel="stylesheet" href="../styles/product.css" th:href="@{/styles/product.css}">
+  <script defer src="/scripts/gallery.js" th:src="@{/scripts/gallery.js}"></script>
   <meta name="csrf-token" th:content="${_csrf.token}">
 </head>
 <body>
@@ -21,8 +22,20 @@
     <div class="user-actions">
       <a href="#" th:href="@{/login}" sec:authorize="isAnonymous()">Zaloguj się</a>
       <a href="#" th:href="@{/registration}" sec:authorize="isAnonymous()">Rejestracja</a>
-      <a href="#" th:href="@{/shoppingCart}" sec:authorize="isAuthenticated()"><img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/shopping_cart.png}" class="shopping-cart-icon"><span id="cart-count" th:if="${cartCount>0}" th:text="${cartCount}"></span></a>
-      <a href="#" th:href="@{/logout}" sec:authorize="isAuthenticated()"><img src="/img/logout.png" alt="wyloguj się" th:src="@{/img/logout.png}" class="logout-icon"></a>
+      <a href="#" th:href="@{/shoppingCart}" sec:authorize="isAuthenticated()">
+        <img src="/img/shopping_cart.png" alt="Koszyk" th:src="@{/img/shopping_cart.png}" class="shopping-cart-icon">
+        <span id="cart-count" th:text="${cartCount}" th:classappend="${cartCount == 0} ? 'hidden' : ''"></span>
+      </a>
+
+
+      <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()" style="display:inline;">
+        <button type="submit" style="background: none; border: none; padding: 0;">
+          <img src="/img/logout.png"
+               alt="Wyloguj się"
+               th:src="@{/img/logout.png}"
+               class="logout-icon" />
+        </button>
+      </form>
     </div>
   </header>
 
@@ -38,18 +51,65 @@
     </div>
   </nav>
 </div>
+  <div id="powieksz-obraz" class="okno-powiekszenia">
+    <button id="prev-image" class="nav-button">&lt;</button>
+    <img id="duze-zdjecie" src="" alt="Powiększone zdjęcie" data-id="">
+    <span class="zamknij-obraz">&times;</span>
+    <button id="next-image" class="nav-button">&gt;</button>
+
+    <button id="rotate-button" class="rotate-button" title="Obróć zdjęcie">⟳</button>
+    <div class="modal-footer">
+      <div class="rating-modal" data-product-id="">
+        <span class="heart empty" data-rating="1">&#10084;</span>
+        <span class="heart empty" data-rating="2">&#10084;</span>
+        <span class="heart empty" data-rating="3">&#10084;</span>
+        <span class="heart empty" data-rating="4">&#10084;</span>
+        <span class="heart empty" data-rating="5">&#10084;</span>
+        <p>
+          <span class="average-rating-label" style="display:none;">Średnia ocena: </span>
+          <span class="average-rating-text"></span>
+          <span class="average-rating-max" style="display:none;">/ 5</span>
+        </p>
+      </div>
+    </div>
+  </div>
 
   <div id="message-container" class="message-container" style="display:none;"></div>
   <main class="product-page">
     <div class="product-info">
       <div class="product-description">
-        <h1 th:text="${product.name}">Nazwa Produktu</h1>
-        </div>
-      <div class="product-image">
-        <img src="https://via.placeholder.com/150" alt="Produkt" th:src="@{/img/{id}.jpeg(id=${product.id})}">
-      </div>
+        <a th:href="@{/product/{id}(id=${product.id})}">
+          <div class="image-wrapper">
+            <img src="https://via.placeholder.com/150"
+                 alt="Produkt"
+                  th:src="@{/img/{id}.jpeg(id=${product.id})}">
+            <div class=" show-big-image">
+              <button class="show-big-image-button" th:attr="data-image=@{/img/{id}.jpeg(id=${product.id})}, data-product-id=${product.id}">Powiększ zdjęcie</button></div>
 
-      <div class="product-description">
+          </div>
+        </a>
+
+      <div class="product-description2">
+        <div class="rating"
+             th:data-product-id="${product.id}">
+            <span th:each="i : ${#numbers.sequence(1, 5)}"
+                  th:attr="data-rating=${i}"
+                  th:class="${i <= averageRating} ? 'heart filled' : 'heart empty'">
+              &#10084;
+            </span>
+
+          <p>
+            <span class="average-rating-label" th:if="${averageRating > 0}">Średnia ocena: </span>
+            <span class="average-rating-text"
+                  th:text="${averageRating > 0 ? #numbers.formatInteger(averageRating, 1) : 'Brak ocen'}">Brak ocen</span>
+            <span class="average-rating-max" th:if="${averageRating > 0}">/ 5 </span>
+            <span class="rating-count-label" th:if="${ratingCount > 0}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ilość ocen: </span>
+            <span class="rating-count-text"
+                  th:text="${ratingCount > 0 ? #numbers.formatInteger(ratingCount, 1) : ''}">Brak ocen</span>
+          </p>
+
+        </div>
+
         <p th:text="${product.details}">
           Opis produktu. To jest przykładowy opis produktu, który można dostosować do rzeczywistych informacji o produkcie.
         </p>
@@ -60,7 +120,7 @@
           <div class="quantity-input">
           <form action="#" th:action="@{/shoppingCart/Product}" method="post" class="add-to-cart-form">
             <input type="hidden" name="productId" th:value="${product.id}">
-            <input type="number" id="quantity" name="quantity" value="1" min="1">
+            <label for="quantity"></label><input type="number" id="quantity" name="quantity" value="1" min="1">
             <input type="hidden" name="orderDate" th:value="${T(java.time.LocalDateTime)}"/>
             <button type="submit">Dodaj do zamówienia</button>
           </form>
@@ -68,10 +128,11 @@
         </div>
       </div>
     </div>
+    </div>
   </main>
 
   <footer>
-    <p>&copy; 2024 DianaArt. Wszelkie prawa zastrzeżone.</p>
+    <p>&copy; 2025 DianaArt. Wszelkie prawa zastrzeżone.</p>
   </footer>
 </div>
 </body>

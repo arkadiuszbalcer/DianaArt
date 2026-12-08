@@ -1,6 +1,20 @@
 spring:
+  profiles:
+    active: dev
   web:
     resources:
       static-locations: classpath:/static/
   liquibase:
     change-log: classpath:db/changelog/master.xml
+  mail:
+    host: smtp.mailtrap.io
+    port: 2525
+    username:
+    password:
+    properties:
+      mail:
+        debug: true
+        smtp:
+          auth: true
+          starttls:
+            enable: true

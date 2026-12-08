@@ -15,7 +15,6 @@
             <column name="category" type="VARCHAR(500)"/>
             <column name="quantity" type="INTEGER">
             </column>
-
         </createTable>
     </changeSet>
 </databaseChangeLog>

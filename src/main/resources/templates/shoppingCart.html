@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Szczegóły zamówienia - DianaArt</title>
+  <title>DianaArt - Szczegóły zamówienia</title>
   <link rel="stylesheet" href="../static/styles/shoppingCart.css" th:href="@{/styles/shoppingCart.css}">
   <script defer src="/scripts/product.js" th:src="@{/scripts/product.js}"></script>
   <script defer src="/scripts/main.js" th:src="@{/scripts/main.js}"></script>
@@ -49,19 +49,19 @@
         <div class="product-list">
           <div class="product-item" th:each="entry : ${productQuantities}">
             <div class="product-image">
-              <img src="https://via.placeholder.com/150" alt="Produkt" th:src="@{/img/{id}.jpeg(id=${entry.key.id})}" onclick="openModal(this)">
+              <img src="https://via.placeholder.com/150" alt="Produkt" th:src="@{/img/{id}.jpeg(id=${entry.key.productDto.id})}" onclick="openModal(this)">
             </div>
             <div class="product-info">
-              <p th:text="${entry.key.name}">Nazwa produktu</p>
-              <p class="product-price">Cena: <span th:text="${entry.key.price}">0.00</span> zł</p>
+              <p th:text="${entry.key.productDto.name}">Nazwa produktu</p>
+              <p class="product-price">Cena: <span th:text="${entry.key.productDto.price}">0.00</span> zł</p>
               <p class="product-quantity">Ilość: <span th:text="${entry.value}" class="quantity-value">1</span></p>
-              <p class="product-details" th:text="${entry.key.details}">Szczegóły produktu</p>
+              <p class="product-details" th:text="${entry.key.productDto.details}">Szczegóły produktu</p>
               <div class="quantity-buttons">
-                <button class="update-quantity" data-action="increase" th:data-product-id="${entry.key.id}">+</button>
-                <button class="update-quantity" data-action="decrease" th:data-product-id="${entry.key.id}" th:disabled="${entry.value == 1}">-</button>
+                <button class="update-quantity" data-action="increase" th:data-product-id="${entry.key.productDto.id}">+</button>
+                <button class="update-quantity" data-action="decrease" th:data-product-id="${entry.key.productDto.id}" th:disabled="${entry.value == 1}">-</button>
               </div>
-              <form class="remove-product-form" action="#" method="post" th:action="@{/shoppingCart/Product}">
-                <input type="hidden" name="productId" th:value="${entry.key.id}"/>
+              <form class="remove-product-form" action="#" method="post" th:action="@{/shoppingCart/product}">
+                <input type="hidden" name="productId" th:value="${entry.key.productDto.id}"/>
                 <button type="submit" class="delete">Usuń</button>
               </form>
             </div>
@@ -77,7 +77,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2024 DianaArt. Wszelkie prawa zastrzeżone.</p>
+    <p>&copy; 2025 DianaArt. Wszelkie prawa zastrzeżone.</p>
   </footer>
 </div>
 

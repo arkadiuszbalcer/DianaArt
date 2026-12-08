@@ -1,27 +1,25 @@
 package pl.javastart.dianaart;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import pl.javastart.dianaart.user.EmailService;
-import pl.javastart.dianaart.user.UserService;
+import pl.javastart.dianaart.user.services.EmailService;
+import pl.javastart.dianaart.user.services.UserService;
 import pl.javastart.dianaart.user.dto.UserRegistrationDto;
 import javax.validation.Valid;
 
 @Controller
+@AllArgsConstructor
 public class RegistrationController {
 
     private final UserService userService;
     private final EmailService emailService;
 
-    public RegistrationController(UserService userService, EmailService emailService) {
-        this.userService = userService;
-        this.emailService = emailService;
-    }
 
     @GetMapping("/registration")
-    public String showRegistrationForm(UserRegistrationDto userRegistrationDto) {
+    public String showRegistrationForm() {
         return "registration";
     }
 

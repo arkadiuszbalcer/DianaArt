@@ -63,6 +63,20 @@ header .search-bar {
 .logout-icon:hover{
     filter: invert(45%) sepia(100%) saturate(300%) hue-rotate(50deg);
 }
+.heart {
+    font-size: 20px;
+    color: darkgrey;
+    transition: color 0.3s;
+}
+
+.heart.filled {
+}
+
+.heart:hover{
+    color: red;
+    cursor: pointer;
+
+}
 #cart-count {
     display: inline-block; /* Ustawienie, żeby liczba była traktowana jako element inline-block */
     background-color: #ff5733; /* Kolor tła licznika */
@@ -163,6 +177,120 @@ nav a:active {
     padding-bottom: 50px;
 }
 
+.show-big-image-button{
+    background-color: #203d5e;
+    color: white;
+    position: absolute;
+    bottom:0;
+    padding: 10px;
+    transform: translateX(-50%);
+    width: 100%;
+
+
+}
+#show-big-image-button:hover{
+    cursor: pointer;
+    background-color: royalblue;
+}
+
+.image-wrapper {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    height: 250px; /* Stała wysokość dla wszystkich zdjęć */
+    place-items: center;
+    max-width: 300px;
+    margin: 0 auto; /* Centrowanie poziome */
+
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+    place-items: center;
+}
+/* Modal */
+.okno-powiekszenia {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+}
+
+.okno-powiekszenia img {
+    width: 50%;
+    height: 90%;
+}
+
+.zamknij-obraz {
+    position: absolute;
+    left: 76%;
+    top: 10%;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 1000;
+
+}.nav-button {
+     top: 50%;
+     transform: translateY(-50%);
+     background-color: rgba(255,255,255,0.8);
+     border: none;
+     font-size: 2rem;
+     padding: 0.5rem 1rem;
+     cursor: pointer;
+     z-index: 10;
+ }
+
+#prev-image { display: none; }
+#next-image { display: none; }
+
+#rotate-button {
+
+    font-size: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: white;
+    z-index: 9999;
+}
+.rotate-button{
+    position: absolute;
+    padding-bottom: 10%;
+    top:90%;
+    left: 76%;
+
+}
+
+.rating-modal{
+    position: absolute;
+    bottom: 0px; /* Odstęp od dołu */
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: center;
+    background-color: #203d5e;
+}
+.rating-modal .heart{
+    display: flex;
+    margin-top: 0;
+    font-size: 40px;
+}
+#rotate-button:hover {
+    color: #ccc;
+}
 .product-info {
     display: flex;
     flex-direction: column;
@@ -176,6 +304,17 @@ nav a:active {
         flex-direction: column;
         justify-content: space-between;
     }
+.product-description2{
+    font-size: 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    word-wrap: break-word;
+    max-width: 100%;
+}
 
     .product-description,
     .product-description p,
@@ -347,13 +486,6 @@ nav a:active {
         width: 100%; /* Upewnij się, że kontener ma pełną szerokość */
         height: auto; /* Wysokość powinna być automatycznie dopasowana do zawartości */
         margin: auto; /* Dodatkowo upewnij się, że kontener jest wyśrodkowany */
-    }
-
-    .product-image img:hover {
-        opacity: 1;
-        transform: scale(1.1);
-        cursor: pointer;
-        align-items: center;
     }
 
     .message-container {
@@ -543,8 +675,17 @@ nav a:active {
             padding: 10px;
         }
 
-        .product-description{
-            font-size: 0.7rem;
+        .product-description2{
+            font-size: 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            line-height: 1.0;
+            word-wrap: break-word;
+            max-width: 100%;
         }
         .quantity-selector {
             display: flex;
@@ -557,7 +698,7 @@ nav a:active {
         .quantity-selector input {
             width: 50px;
             text-align: center;
-            font-size: 1rem;
+            font-size: 1.2rem;
             border: 1px solid #ccc;
             border-radius: 4px;
             padding: 0.5rem;
@@ -571,7 +712,7 @@ nav a:active {
             background-color: #203d5e;
             color: white;
             cursor: pointer;
-            font-size: 0.7rem;
+            font-size: 1.2rem;
         }
 
         .quantity-selector {
@@ -585,7 +726,7 @@ nav a:active {
         .quantity-selector input {
             width: 30px;
             text-align: center;
-            font-size: 0.7rem;
+            font-size: 1.2rem;
             border: 1px solid #ccc;
             border-radius: 4px;
             padding: 0.3rem 0.3rem;
@@ -599,7 +740,77 @@ nav a:active {
             background-color: #203d5e;
             color: white;
             cursor: pointer;
-            font-size: 0.7rem;
+            font-size: 1.2rem;
+        }
+        .image-wrapper {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px; /* Stała wysokość dla wszystkich zdjęć */
+            place-items: center;
+            width: 300px;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        /* Modal */
+        .okno-powiekszenia {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .okno-powiekszenia img {
+            width: 100%;
+            height: auto;
+            max-height: 75%;
+        }
+
+        .zamknij-obraz {
+            position: absolute;
+            left: 91%;
+            top: 7%;
+            color: white;
+            font-size: 33px;
+            cursor: pointer;
+            z-index: 1000;
+            background-color: grey;
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        #rotate-button {
+            position: absolute;
+            background: gray;
+            border: none;
+            cursor: pointer;
+            color: white;
+            font-size: 30px;
+
+        }
+        .rotate-button{
+            position: absolute;
+            top: 7%;
+            color: white;
+            padding-bottom: 0;
+            cursor: pointer;
+        }
+        .rating{
+            margin-top: 5px;
+        }
         }
     }
-}
+

@@ -10,4 +10,5 @@ document.addEventListener('DOMContentLoaded', function() {
     burgerMenu.addEventListener('click', function() {
         userActions.classList.toggle('open');
 });
+
 });

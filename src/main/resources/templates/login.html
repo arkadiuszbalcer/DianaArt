@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Popup</title>
+  <title>DianaArt - Logowanie</title>
   <script defer src="/scripts/login.js" th:src="@{/scripts/login.js}"></script>
   <link rel="stylesheet" href="../static/styles/login.css" th:href="@{/styles/login.css}">
 </head>
 <body>
 
 <!-- Przycisk otwierający popup logowania -->
-<button id="openLoginBtn">Logowanie</button>
-
 <!-- Popup logowania -->
-<div id="loginPopup" class="popup">
   <div class="popup-content">
     <span class="closeBtn">&times;</span>
     <h2>Logowanie</h2>
@@ -36,7 +33,7 @@
       </div>
     </form>
   </div>
-</div>
+
 
 <script src="/scripts/login.js" th:src="@{/scripts/login.js}"></script>
 </body>

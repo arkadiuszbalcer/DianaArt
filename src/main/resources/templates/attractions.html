@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DianaArt - Atrakcje</title>
+    <!-- Twój CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
+
+    <script defer src="/scripts/animations.js" th:src="@{/scripts/animations.js}"></script>
+    <script defer src="/scripts/weather.js" th:src="@{/scripts/weather.js}"></script>
+    <link rel="stylesheet" href="../static/styles/attractionStyle.css" th:href="@{/styles/attractionStyle.css}">
+</head>
+<body>
+<div id="page">
+    <header>
+        <div class="logo">
+            <h1><a href="http://128.204.223.15:6926/dianaart-1.0/">DianaArt</a></h1>
+        </div><div id="weather-info-short">
+    </div>
+
+        <div class="center-title">
+            <h2>Atrakcje Warszawy do sfotografowania strona w budowie</h2>
+        </div>
+    </header>
+
+    <div class="navigation">
+        <button class="burger" id="burger-toggle">☰</button>
+        <div class="categories" id="category-container">
+            <!-- Przyciski kategorii dodane dynamicznie przez JS -->
+        </div>
+    </div>
+
+    <!-- Pusty kontener na karty atrakcji, wypełniany przez JS -->
+    <div class="card-container">
+        <!-- Tu pojawią się karty atrakcji generowane JS -->
+    </div>
+    <div id="side-info-container">
+        <button id="toggle-side-info">Pokaż trasę ▼</button>
+        <button id="toggle-proposed-trip-route-info">Gotowe trasy ▼</button>
+        <div id="side-info-content" class="hidden">
+            <div id="map-link-container"></div>
+            <div id="selected-points-container"></div>
+        </div>
+        <div id="weather-side-info-container">
+            <button id="toggle-weather-info">Pokaż pogodę ▼</button>
+            <div id="weather-info-5days" class="hidden"></div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Jeśli chcesz, możesz tu dodać paginację, ale w wersji JS musisz ją też obsłużyć -->
+    <div class="pagination">
+        <!-- Możesz wygenerować paginację dynamicznie lub statycznie, w zależności od potrzeb -->
+    </div>
+    <button id="scrollToTopBtn" title="Przewiń na górę" style="display:none;">⬆</button>
+
+    <footer>
+        <p>Odwiedz stronę DianaArt</p>
+        <p>Prognoza pogody dzięki uprzejmości <a href ="https://dobrapogoda24.pl/">dobrapogoda24.pl</a></p>
+    </footer>
+</div>
+</body>
+</html>

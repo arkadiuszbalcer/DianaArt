@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DianaArt - Mini baner iformacyjny/title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../static/styles/quickInfo.css" th:href="@{/styles/quickInfo.css}">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" th:content="${_csrf.token}">
+</head>
+<body>
+<div th:fragment="banner-content" th:if="${#authorization.expression('isAnonymous()')}">
+    <div class="information">
+        <!-- Sekcja rejestracji -->
+        <div class="registration">
+            <h2 class="kurier"></h2>
+
+            <!-- Komunikaty -->
+            <div th:if="${registrationSuccess}" class="success-message">
+                <p th:text="${registrationSuccess}"></p>
+            </div>
+            <div th:if="${registrationError}" class="error-message">
+                <p th:text="${registrationError}"></p>
+            </div>
+
+            <!-- Formularz rejestracji -->
+            <form id= "registrationForm" th:object="${registrationForm}">
+                <div class="form-group">
+                    <label for="email">Adres e-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Hasło:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="registerBtn">
+                    <button type="submit" class="btn btn-primary">Zarejestruj się</button>
+                </div>
+                <div id="responseMessage" class="responseMessage" style="display:none;"></div>
+            </form>
+
+
+        </div>
+
+        <!-- Sekcja powitalna -->
+        <div class="words">
+            <img alt="Banner DianaArt" th:src="@{/img/4.png}" class="banner-img">
+        </div>
+    </div>
+
+</div>
+
+<!-- Sekcja dla ZALOGOWANYCH użytkowników - baner kategorii -->
+
+
+<!-- JavaScript -->
+</body>
+</html>

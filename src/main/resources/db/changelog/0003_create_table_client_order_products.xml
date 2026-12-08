@@ -4,7 +4,7 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="2" author="arecki">
+    <changeSet id="0003-1" author="arecki">
     <createTable tableName="client_order_products">
         <column name="id" type="BIGINT" autoIncrement="true">
             <constraints nullable="false" primaryKey="true"/>
